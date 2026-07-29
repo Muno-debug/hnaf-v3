@@ -2,7 +2,7 @@
 
 **A scored governance audit instrument for AI-assisted administrative decision systems in Zimbabwean public institutions.**
 
-Live tool: **https://YOUR-USERNAME.github.io/hnaf-v3/**
+Live tool: HNAF v3.0 — initial public release (https://muno-debug.github.io/hnaf-v3/)
 
 AI for Impact Challenge 2026 (AI4I) · POTRAZ · Track 4 — Deployment · Project #53 of 60 shortlisted
 Team: **Munotidaishe Mantiziba** (team lead, framework owner) · Stanford Chimbunde · Ostern Fernando
