@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HNAF v3 — Human Nexus Audit Framework · Zimbabwe</title>
+<meta name="description" content="HNAF v3 — a scored governance audit instrument for AI-assisted administrative decision systems in Zimbabwean public institutions. Five weighted dimensions, 100 points, risk-tiered verdict, exportable audit record grounded in Zimbabwean law.">
+<meta name="author" content="Munotidaishe Mantiziba — HNAF Team">
+<meta name="theme-color" content="#070C14">
+<meta property="og:title" content="HNAF v3 — Human Nexus Audit Framework">
+<meta property="og:description" content="The instrument that makes Zimbabwe's AI accountability law operational. AI4I 2026 · Track 4 Deployment.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23070C14'/%3E%3Cpath d='M32 6 54 16v20c0 12-9 19-22 22C19 55 10 48 10 36V16z' fill='none' stroke='%23C8993A' stroke-width='3'/%3E%3Cpath d='M20 32l9 9 17-19' fill='none' stroke='%23E8B84B' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+:root {
+  --gold:#C8993A; --gold-light:#E8B84B; --deep:#070C14; --surface:#0F1923;
+  --surface2:#162030; --border:#1E2E42; --text:#E2E8F0; --muted:#6B7E96;
+  --green:#22C55E; --amber:#F59E0B; --red:#EF4444; --blue:#3B82F6;
+  --mono:'IBM Plex Mono','DejaVu Sans Mono',Consolas,'Courier New',monospace; --sans:'IBM Plex Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--deep);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.6;min-height:100vh;}
+
+/* NAV */
+nav{background:var(--surface);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:0;z-index:200;}
+.nav-logo{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.1em;color:var(--gold);}
+.nav-logo span{color:var(--muted);font-weight:400;}
+.nav-tag{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.08em;}
+.nav-tabs{display:flex;gap:0;}
+.nav-tab{padding:.4rem 1rem;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;}
+.nav-tab.active{color:var(--gold);border-bottom-color:var(--gold);}
+.nav-tab:hover{color:var(--text);}
+
+/* SCREENS */
+.screen{display:none;}.screen.active{display:block;}
+
+/* HERO */
+.hero{padding:3.5rem 2rem 2.5rem;max-width:960px;margin:0 auto;border-bottom:1px solid var(--border);}
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-bottom:1rem;}
+.hero h1{font-size:clamp(1.6rem,3.5vw,2.5rem);font-weight:300;line-height:1.2;margin-bottom:.8rem;}
+.hero h1 strong{font-weight:600;color:var(--gold-light);}
+.hero-sub{color:var(--muted);font-size:14px;max-width:580px;margin-bottom:1.8rem;}
+.principle{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--gold);padding:.9rem 1.2rem;font-size:13px;color:var(--muted);max-width:660px;}
+.principle em{color:var(--text);font-style:normal;}
+
+/* STATS ROW */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-bottom:0;}
+.stat{background:var(--surface);padding:1.2rem 1.5rem;}
+.stat-val{font-family:var(--mono);font-size:1.6rem;font-weight:600;color:var(--gold);line-height:1;}
+.stat-label{font-size:12px;color:var(--muted);margin-top:.3rem;}
+
+/* MAIN */
+.main{max-width:960px;margin:0 auto;padding:2rem;}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);padding:1.5rem;margin-bottom:1.2rem;}
+.card-title{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;margin-bottom:1.2rem;padding-bottom:.7rem;border-bottom:1px solid var(--border);}
+
+/* FORM */
+.field{margin-bottom:1rem;}
+label{display:block;font-size:11px;font-family:var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.35rem;}
+input,select,textarea{width:100%;background:var(--deep);border:1px solid var(--border);color:var(--text);padding:.6rem .85rem;font-family:var(--sans);font-size:14px;outline:none;transition:border-color .2s;-webkit-appearance:none;}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);}
+select option{background:var(--deep);}
+textarea{resize:vertical;min-height:70px;}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+
+/* TIER BADGE */
+.tier-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.3rem .8rem;font-family:var(--mono);font-size:10px;letter-spacing:.08em;border:1px solid;margin-top:.4rem;}
+.t1{color:var(--red);border-color:var(--red);background:rgba(239,68,68,.07);}
+.t2{color:var(--amber);border-color:var(--amber);background:rgba(245,158,11,.07);}
+.t3{color:var(--green);border-color:var(--green);background:rgba(34,197,94,.07);}
+
+/* AI ANALYSIS PANEL */
+.ai-panel{background:var(--deep);border:1px solid var(--border);border-left:3px solid var(--blue);padding:1.2rem 1.4rem;margin-top:1rem;}
+.ai-panel-title{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--blue);text-transform:uppercase;margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem;}
+.ai-dot{width:6px;height:6px;border-radius:50%;background:var(--blue);animation:pulse 1.5s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+.ai-text{font-size:13px;color:var(--muted);line-height:1.6;}
+.ai-text strong{color:var(--text);}
+.risk-tag{display:inline-block;padding:.15rem .5rem;font-family:var(--mono);font-size:10px;border:1px solid;margin:.15rem .15rem 0 0;}
+.risk-tag.high{color:var(--red);border-color:var(--red);}
+.risk-tag.med{color:var(--amber);border-color:var(--amber);}
+.risk-tag.low{color:var(--green);border-color:var(--green);}
+
+/* PROGRESS */
+.prog-wrap{margin-bottom:1.5rem;}
+.prog-label{font-family:var(--mono);font-size:10px;color:var(--muted);margin-bottom:.4rem;display:flex;justify-content:space-between;}
+.prog-track{height:2px;background:var(--border);}
+.prog-fill{height:100%;background:var(--gold);transition:width .4s ease;}
+
+/* DIMENSION */
+.dim-card{background:var(--surface);border:1px solid var(--border);margin-bottom:0;overflow:hidden;}
+.dim-head{padding:1.6rem 1.8rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;background:linear-gradient(135deg,var(--surface) 0%,var(--surface2) 100%);}
+.dim-name{font-size:16px;font-weight:600;letter-spacing:.01em;}
+.dim-desc{font-size:13px;color:var(--muted);margin-top:.4rem;line-height:1.5;max-width:520px;}
+.dim-pts{font-family:var(--mono);font-size:13px;color:var(--gold);white-space:nowrap;text-align:right;}
+.dim-pts span{display:block;font-size:10px;color:var(--muted);margin-top:.2rem;letter-spacing:.06em;}
+.dim-questions{padding:1.8rem;}
+.question{margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid var(--border);}
+.question:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none;}
+.q-num{font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5rem;}
+.q-text{font-size:15px;margin-bottom:.9rem;line-height:1.6;font-weight:400;}
+.q-note{font-size:12px;color:var(--muted);margin-bottom:1rem;font-style:italic;padding:.5rem .8rem;background:rgba(107,126,150,.06);border-left:2px solid var(--border);line-height:1.5;}
+.options{display:flex;flex-direction:column;gap:.55rem;}
+.opt{display:flex;align-items:flex-start;gap:.85rem;padding:.85rem 1rem;border:1px solid var(--border);cursor:pointer;transition:all .18s;font-size:14px;line-height:1.5;border-radius:2px;}
+.opt:hover{border-color:var(--gold);background:rgba(200,153,58,.06);}
+.opt.selected{border-color:var(--gold);background:rgba(200,153,58,.1);box-shadow:inset 3px 0 0 var(--gold);}
+.opt input{margin-top:3px;accent-color:var(--gold);flex-shrink:0;width:15px;height:15px;}
+.opt-pts{font-family:var(--mono);font-size:10px;color:var(--muted);margin-left:auto;white-space:nowrap;padding-left:.5rem;}
+
+/* BUTTONS */
+.btn{padding:.7rem 1.5rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;cursor:pointer;border:none;transition:all .2s;display:inline-flex;align-items:center;gap:.5rem;}
+.btn-primary{background:var(--gold);color:var(--deep);}
+.btn-primary:hover{background:var(--gold-light);}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--muted);}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+.btn-danger{background:transparent;border:1px solid var(--red);color:var(--red);}
+.btn-group{display:flex;gap:.75rem;justify-content:flex-end;margin-top:1.8rem;flex-wrap:wrap;}
+
+/* SCORE SCREEN */
+.score-hero{text-align:center;padding:3.5rem 2rem 3rem;background:var(--surface);border:1px solid var(--border);margin-bottom:1.8rem;position:relative;overflow:hidden;}
+.score-hero::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light),var(--gold));}
+.score-num{font-family:var(--mono);font-size:5.5rem;font-weight:600;line-height:1;margin-bottom:.5rem;}
+.score-sub{font-size:11px;font-family:var(--mono);color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-bottom:1.4rem;}
+.verdict{display:inline-block;padding:.55rem 1.6rem;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;border:2px solid;}
+.v-green{color:var(--green);border-color:var(--green);background:rgba(34,197,94,.08);}
+.v-amber{color:var(--amber);border-color:var(--amber);background:rgba(245,158,11,.08);}
+.v-red{color:var(--red);border-color:var(--red);background:rgba(239,68,68,.08);}
+
+/* DIM SCORE ROWS */
+.dim-score{background:var(--surface);border:1px solid var(--border);padding:1.3rem 1.5rem;margin-bottom:.85rem;}
+.ds-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;}
+.ds-name{font-size:14px;font-weight:500;}
+.ds-sub{font-size:11px;color:var(--muted);margin-top:.25rem;font-family:var(--mono);}
+.ds-val{font-family:var(--mono);font-size:1.5rem;font-weight:600;text-align:right;}
+.ds-val span{font-size:12px;color:var(--muted);}
+.bar-wrap{height:4px;background:var(--border);margin-top:1rem;border-radius:2px;}
+.bar-fill{height:100%;transition:width .8s ease;border-radius:2px;}
+
+/* FINDINGS */
+.finding{border:1px solid var(--border);border-left:3px solid;padding:1.1rem 1.3rem;margin-bottom:.75rem;font-size:13px;line-height:1.6;}
+.f-critical{border-left-color:var(--red);}
+.f-warning{border-left-color:var(--amber);}
+.f-pass{border-left-color:var(--green);}
+.f-label{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5rem;}
+.f-critical .f-label{color:var(--red);}
+.f-warning .f-label{color:var(--amber);}
+.f-pass .f-label{color:var(--green);}
+
+/* AI RECOMMENDATIONS */
+.rec{background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--blue);padding:1.1rem 1.3rem;margin-bottom:.75rem;font-size:13px;line-height:1.7;}
+.rec-label{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:.5rem;}
+
+/* AUDIT LOG */
+.log-box{background:var(--surface);border:1px solid var(--border);padding:1.5rem;}
+.log-title{font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem;}
+.log-entry{font-family:var(--mono);font-size:11px;color:var(--muted);padding:.35rem 0;border-bottom:1px solid var(--border);line-height:1.5;}
+.log-entry:last-child{border-bottom:none;}
+.log-ts{color:var(--gold);margin-right:.75rem;}
+.log-ok{color:var(--green);}
+.log-warn{color:var(--amber);}
+.log-err{color:var(--red);}
+
+/* COMPLIANCE FLAGS */
+.flag-row{display:flex;align-items:center;gap:.85rem;padding:.75rem 0;border-bottom:1px solid var(--border);font-size:13px;line-height:1.5;}
+.flag-row:last-child{border-bottom:none;}
+.flag-icon{font-family:var(--mono);font-size:10px;padding:.2rem .6rem;border:1px solid;white-space:nowrap;letter-spacing:.06em;}
+.flag-pass{color:var(--green);border-color:var(--green);}
+.flag-fail{color:var(--red);border-color:var(--red);}
+.flag-warn{color:var(--amber);border-color:var(--amber);}
+
+/* HISTORY TABLE */
+.hist-table{width:100%;border-collapse:collapse;}
+.hist-table th{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;text-align:left;padding:.6rem .8rem;border-bottom:1px solid var(--border);}
+.hist-table td{font-size:13px;padding:.65rem .8rem;border-bottom:1px solid var(--border);}
+.hist-table tr:last-child td{border-bottom:none;}
+.hist-table tr:hover td{background:var(--surface2);}
+
+/* EXPORT */
+.export-bar{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+
+/* SOVEREIGNTY */
+.sov-badge{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--mono);font-size:10px;padding:.25rem .65rem;border:1px solid;letter-spacing:.06em;}
+.sov-local{color:var(--green);border-color:var(--green);background:rgba(34,197,94,.07);}
+.sov-foreign{color:var(--red);border-color:var(--red);background:rgba(239,68,68,.07);}
+
+footer{border-top:1px solid var(--border);padding:1.2rem 2rem;text-align:center;font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:4rem;}
+
+/* DEMO MODE BANNER */
+.demo-banner{background:rgba(200,153,58,.08);border:1px solid var(--gold);border-left:4px solid var(--gold);padding:.7rem 1.2rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:13px;}
+.demo-banner strong{color:var(--gold);}
+.demo-tag{font-family:var(--mono);font-size:9px;letter-spacing:.12em;background:var(--gold);color:var(--deep);padding:.2rem .5rem;font-weight:600;}
+
+/* CERT BADGE */
+.cert{display:flex;align-items:center;gap:.6rem;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--green);padding:.7rem 1rem;margin-bottom:.8rem;font-size:13px;}
+.cert-icon{font-family:var(--mono);font-size:9px;color:var(--green);border:1px solid var(--green);padding:.15rem .4rem;letter-spacing:.06em;white-space:nowrap;}
+
+/* LEGAL GROUNDING PANEL */
+.legal-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem;}
+.legal-item{background:var(--surface2);border:1px solid var(--border);border-top:2px solid var(--gold);padding:1rem;}
+.legal-cite{font-family:var(--mono);font-size:9px;color:var(--gold);letter-spacing:.1em;margin-bottom:.4rem;}
+.legal-text{font-size:12px;color:var(--muted);line-height:1.6;}
+
+/* STAT ENHANCED */
+.stat-val{font-family:var(--mono);font-size:1.6rem;font-weight:600;color:var(--gold);line-height:1;}
+.stat-label{font-size:12px;color:var(--muted);margin-top:.3rem;}
+.stat-sub{font-size:10px;color:var(--border);margin-top:.15rem;font-family:var(--mono);}
+
+/* VERSION PILL */
+.ver-pill{font-family:var(--mono);font-size:9px;background:var(--surface2);border:1px solid var(--border);color:var(--muted);padding:.15rem .5rem;letter-spacing:.08em;}
+
+/* PRINT */
+@media print{
+  nav,footer,.btn-group,.export-bar,.demo-banner{display:none!important;}
+  body{background:#fff;color:#000;}
+  .score-hero,.card,.dim-score,.finding,.rec,.log-box{border:1px solid #ccc;background:#fff;}
+  .score-num{color:#C8993A!important;}
+  .verdict{border:2px solid #000;}
+  .bar-fill{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+
+@media(max-width:600px){
+  .field-row{grid-template-columns:1fr;}
+  .stats{grid-template-columns:1fr 1fr;}
+  .nav-tabs{display:none;}
+  .hero{padding:2rem 1rem;}
+  .main{padding:1rem;}
+  .legal-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">HNAF <span>/ Zimbabwe</span></div>
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="showTab('intake')">New Audit</div>
+    <div class="nav-tab" onclick="showTab('history')">Audit History</div>
+    <div class="nav-tab" onclick="showTab('metrics')">Bias Metrics</div>
+    <div class="nav-tab" onclick="showTab('about')">About</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:.75rem;">
+    <button class="btn btn-outline" onclick="loadDemo()" style="font-size:9px;padding:.3rem .7rem;letter-spacing:.08em;">⚡ Demo Mode</button>
+    <span class="ver-pill" title="Ruleset version written into every exported audit record">v3.0 · BUILD 2026-07-29</span>
+    <div class="nav-tag">Responsible AI Governance</div>
+  </div>
+</nav>
+
+<!-- ===== INTAKE TAB ===== -->
+<div id="tab-intake" class="screen active">
+
+  <!-- SCREEN: LANDING -->
+  <div id="s-landing" class="screen active">
+    <div class="hero">
+      <div class="eyebrow">2026 AI for Impact Challenge · Track 4 — Deployment · POTRAZ · #53 of 60 Shortlisted</div>
+      <h1>Before Zimbabwe automates decisions,<br><strong>who protects citizens when machines make mistakes?</strong></h1>
+      <p class="hero-sub">HNAF audits AI-assisted administrative decision systems against five weighted accountability dimensions — producing a scored readiness report, risk-tiered verdict, and exportable audit trail grounded in Zimbabwean law.</p>
+      <div class="principle" style="margin-bottom:1rem;">
+        <em>Right to a Human Nexus:</em> No decision impacting life, liberty, or legal identity may be made solely by an automated system without a meaningful human review mechanism that has the authority to override the data.
+      </div>
+      <div class="cert"><div class="cert-icon">POTRAZ SHORTLISTED</div><span>AI for Impact Challenge 2026 — one of 60 shortlisted projects nationally · Bootcamp: Nyanga, 26–31 July 2026</span></div>
+      <div class="cert"><div class="cert-icon">PILOT ENGAGED</div><span>Better Schools Programme Zimbabwe (BSPZ), Mutoko District Office — Letter of Acknowledgment signed &amp; stamped 23 July 2026</span></div>
+      <div class="legal-grid">
+        <div class="legal-item">
+          <div class="legal-cite">Constitution s.68 — Administrative Justice</div>
+          <div class="legal-text">Every person adversely affected by administrative conduct has the right to be given prompt, written reasons. HNAF operationalises this as a scored explainability requirement.</div>
+        </div>
+        <div class="legal-item">
+          <div class="legal-cite">Cyber &amp; Data Protection Act s.25 — Automated Decisions</div>
+          <div class="legal-text">Data subjects have the right not to be subject to decisions based solely on automated processing that significantly affect them. HNAF defines operational compliance standards the Act does not prescribe.</div>
+        </div>
+      </div>
+    </div>
+    <div style="max-width:960px;margin:0 auto;">
+      <div class="stats" style="grid-template-columns:repeat(4,1fr);">
+        <div class="stat"><div class="stat-val">5</div><div class="stat-label">Audit Dimensions</div><div class="stat-sub">100 pts total</div></div>
+        <div class="stat"><div class="stat-val">3</div><div class="stat-label">Risk Tiers</div><div class="stat-sub">80 / 65 / 50 pts</div></div>
+        <div class="stat"><div class="stat-val">3</div><div class="stat-label">Bias Metrics</div><div class="stat-sub">DIR · SPD · LLP</div></div>
+        <div class="stat"><div class="stat-val" id="stat-audits">0</div><div class="stat-label">Audits Completed</div><div class="stat-sub">this session</div></div>
+      </div>
+    </div>
+    <div class="main">
+      <div class="card">
+        <div class="card-title">System Information</div>
+        <div class="field-row">
+          <div class="field"><label>AI System Name</label><input id="i-name" placeholder="e.g. National Biometric Registration System"></div>
+          <div class="field"><label>Deploying Institution</label><input id="i-inst" placeholder="e.g. Ministry of Home Affairs"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Sector</label>
+            <select id="i-sector">
+              <option value="">Select sector</option>
+              <option>Identity &amp; Civil Registration</option>
+              <option>Social Welfare &amp; Benefits</option>
+              <option>Financial Services &amp; Fintech</option>
+              <option>Health Information Systems</option>
+              <option>Justice &amp; Law Enforcement</option>
+              <option>Agriculture &amp; Food Security</option>
+              <option>Education</option>
+              <option>Tax &amp; Revenue</option>
+              <option>Municipal &amp; Local Government</option>
+              <option>Other Public Service</option>
+            </select>
+          </div>
+          <div class="field"><label>Data Storage Location</label>
+            <select id="i-storage" onchange="updateSov()">
+              <option value="">Select storage location</option>
+              <option value="local">Zimbabwe-hosted servers / local infrastructure</option>
+              <option value="regional">African regional data centre</option>
+              <option value="foreign">Foreign cloud provider (AWS, Azure, GCP, etc.)</option>
+              <option value="unknown">Unknown / not documented</option>
+            </select>
+            <div id="sov-display" style="margin-top:.4rem;"></div>
+          </div>
+        </div>
+        <div class="field"><label>Languages supported by the system</label>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.3rem;" id="lang-checks">
+            <label style="display:flex;align-items:center;gap:.4rem;font-size:13px;text-transform:none;letter-spacing:0;color:var(--text);cursor:pointer;"><input type="checkbox" value="en" style="width:auto;accent-color:var(--gold);"> English</label>
+            <label style="display:flex;align-items:center;gap:.4rem;font-size:13px;text-transform:none;letter-spacing:0;color:var(--text);cursor:pointer;"><input type="checkbox" value="sn" style="width:auto;accent-color:var(--gold);"> Shona</label>
+            <label style="display:flex;align-items:center;gap:.4rem;font-size:13px;text-transform:none;letter-spacing:0;color:var(--text);cursor:pointer;"><input type="checkbox" value="nd" style="width:auto;accent-color:var(--gold);"> Ndebele</label>
+            <label style="display:flex;align-items:center;gap:.4rem;font-size:13px;text-transform:none;letter-spacing:0;color:var(--text);cursor:pointer;"><input type="checkbox" value="tn" style="width:auto;accent-color:var(--gold);"> Tonga</label>
+            <label style="display:flex;align-items:center;gap:.4rem;font-size:13px;text-transform:none;letter-spacing:0;color:var(--text);cursor:pointer;"><input type="checkbox" value="ve" style="width:auto;accent-color:var(--gold);"> Venda</label>
+            <label style="display:flex;align-items:center;gap:.4rem;font-size:13px;text-transform:none;letter-spacing:0;color:var(--text);cursor:pointer;"><input type="checkbox" value="ka" style="width:auto;accent-color:var(--gold);"> Kalanga</label>
+          </div>
+        </div>
+        <div class="field"><label>What automated decisions does this system make?</label>
+          <textarea id="i-desc" placeholder="Describe the decisions this system makes and who is affected by them..."></textarea>
+        </div>
+        <div class="field"><label>Impact Classification (Risk Tier)</label>
+          <select id="i-tier" onchange="showTier()">
+            <option value="">Select the highest-stakes decision this system makes</option>
+            <option value="1">Affects legal identity, liberty, healthcare access, or justice</option>
+            <option value="2">Affects financial services, employment, or education access</option>
+            <option value="3">Affects general service delivery or administrative optimisation</option>
+          </select>
+          <div id="tier-disp"></div>
+        </div>
+        <div class="field"><label>Auditor Full Name</label><input id="i-auditor" placeholder="Name of person conducting this audit"></div>
+      </div>
+
+      <div id="ai-intake-panel" style="display:none;">
+        <div class="card">
+          <div class="card-title">AI Pre-Audit Risk Analysis</div>
+          <div id="ai-intake-content"></div>
+        </div>
+      </div>
+
+      <div class="btn-group" style="justify-content:flex-start;margin-top:0;">
+        <button class="btn btn-primary" onclick="startAudit()">Begin Audit →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN: AUDIT QUESTIONS -->
+  <div id="s-audit" class="screen">
+    <div class="main">
+      <div class="prog-wrap">
+        <div class="prog-label">
+          <span id="prog-text">Dimension 1 of 5</span>
+          <span id="prog-pct">20%</span>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:20%"></div></div>
+      </div>
+      <div id="dim-container"></div>
+      <div class="btn-group">
+        <button class="btn btn-outline" id="btn-back" onclick="prevDim()">← Back</button>
+        <button class="btn btn-primary" id="btn-next" onclick="nextDim()">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN: RESULTS -->
+  <div id="s-results" class="screen">
+    <div class="main">
+      <div class="score-hero">
+        <div class="score-num" id="r-score">--</div>
+        <div class="score-sub">Human Nexus Audit Score / 100</div>
+        <div class="verdict" id="r-verdict"></div>
+        <div style="margin-top:.8rem;font-size:12px;color:var(--muted)" id="r-meta"></div>
+      </div>
+
+      <div class="export-bar" style="margin-bottom:1.8rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);">
+        <button class="btn btn-outline" onclick="exportJSON()">↓ Export JSON Log</button>
+        <button class="btn btn-outline" onclick="window.print()">↓ Print Report</button>
+        <button class="btn btn-primary" onclick="newAudit()">+ New Audit</button>
+      </div>
+
+      <!-- Compliance Flags -->
+      <div class="card" style="margin-bottom:1.2rem;">
+        <div class="card-title">Compliance Flags</div>
+        <div id="compliance-flags"></div>
+      </div>
+
+      <!-- Dimension Scores -->
+      <div id="r-dim-scores" style="margin-bottom:1.2rem;"></div>
+
+      <!-- AI Recommendations -->
+      <div class="card" style="margin-bottom:1.2rem;">
+        <div class="card-title" style="color:var(--blue);">AI-Generated Recommendations</div>
+        <div id="r-recommendations"></div>
+      </div>
+
+      <!-- Findings -->
+      <div class="card" style="margin-bottom:1.2rem;">
+        <div class="card-title">Audit Findings</div>
+        <div id="r-findings"></div>
+      </div>
+
+      <!-- Audit Trail -->
+      <div class="log-box">
+        <div class="log-title">Immutable Audit Trail</div>
+        <div id="r-log"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HISTORY TAB ===== -->
+<div id="tab-history" class="screen">
+  <div class="main">
+    <div class="card">
+      <div class="card-title">Completed Audits</div>
+      <div id="history-content"><div style="color:var(--muted);font-size:13px;">No audits completed yet. Start your first audit.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== BIAS METRICS TAB ===== -->
+<div id="tab-metrics" class="screen">
+  <div class="main">
+    <div class="hero" style="padding:1.5rem 0 1.5rem;border-bottom:none;">
+      <div class="eyebrow">Quantitative Equity Audit</div>
+      <h1 style="font-size:1.4rem;">Bias &amp; Fairness <strong>Calculator</strong></h1>
+      <div class="hero-sub">Implements the three quantitative tests required under Track 4 §2.1: Disparate Impact Ratio, Statistical Parity Difference, and Local Language Parity. Enter selection counts for two groups to compute pass/fail against POTRAZ-aligned thresholds.</div>
+    </div>
+
+    <!-- Disparate Impact Ratio -->
+    <div class="card">
+      <div class="card-title">1. Disparate Impact Ratio (DIR)</div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:1rem;line-height:1.6;">DIR = (Selection rate of protected/comparison group) ÷ (Selection rate of reference group). The widely used regulatory benchmark is the "four-fifths rule": a DIR below 0.80 signals potential disparate impact. Example: rural vs urban approval rates for an automated service.</p>
+      <div class="field-row">
+        <div class="field"><label>Reference group — approved</label><input type="number" id="dir-a-app" placeholder="e.g. 400" oninput="calcDIR()"></div>
+        <div class="field"><label>Reference group — total</label><input type="number" id="dir-a-tot" placeholder="e.g. 500" oninput="calcDIR()"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Comparison group — approved</label><input type="number" id="dir-b-app" placeholder="e.g. 280" oninput="calcDIR()"></div>
+        <div class="field"><label>Comparison group — total</label><input type="number" id="dir-b-tot" placeholder="e.g. 500" oninput="calcDIR()"></div>
+      </div>
+      <div class="ai-panel" id="dir-result" style="border-left-color:var(--gold);">
+        <div class="ai-panel-title" style="color:var(--gold);">RESULT</div>
+        <div class="ai-text">Enter values above to compute DIR.</div>
+      </div>
+    </div>
+
+    <!-- Statistical Parity Difference -->
+    <div class="card">
+      <div class="card-title">2. Statistical Parity Difference (SPD)</div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:1rem;line-height:1.6;">SPD = (Selection rate of reference group) − (Selection rate of comparison group). A value near 0 indicates parity. |SPD| &gt; 0.10 is treated by HNAF as a material equity flag requiring mitigation before deployment.</p>
+      <div class="ai-panel" id="spd-result" style="border-left-color:var(--gold);">
+        <div class="ai-panel-title" style="color:var(--gold);">RESULT</div>
+        <div class="ai-text">Uses the same group figures entered above.</div>
+      </div>
+    </div>
+
+    <!-- Local Language Parity -->
+    <div class="card">
+      <div class="card-title">3. Local Language Parity (LLP)</div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:1rem;line-height:1.6;">LLP measures accuracy or task-success variance between English and Zimbabwean local-language interactions (Shona, Ndebele, and other relevant languages). A gap greater than 10 percentage points is flagged as a material accessibility risk under HNAF's Equity dimension.</p>
+      <div class="field-row">
+        <div class="field"><label>English success rate (%)</label><input type="number" id="llp-en" placeholder="e.g. 92" oninput="calcLLP()"></div>
+        <div class="field"><label>Shona success rate (%)</label><input type="number" id="llp-sn" placeholder="e.g. 78" oninput="calcLLP()"></div>
+      </div>
+      <div class="field">
+        <label>Ndebele success rate (%)</label><input type="number" id="llp-nd" placeholder="e.g. 74" oninput="calcLLP()">
+      </div>
+      <div class="ai-panel" id="llp-result" style="border-left-color:var(--gold);">
+        <div class="ai-panel-title" style="color:var(--gold);">RESULT</div>
+        <div class="ai-text">Enter values above to compute language parity gaps.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">How these feed the Audit Score</div>
+      <p style="font-size:13px;color:var(--muted);line-height:1.8;">A DIR below 0.80, an |SPD| above 0.10, or an LLP gap above 10 points should be recorded as a documented finding under Dimension 3 (Demographic Equity Testing) of the main audit. HNAF does not auto-fail a system on these metrics alone — Zimbabwe's Constitution and the Cyber and Data Protection Act require proportionality, not zero-tolerance — but any such result must be disclosed in the audit findings and carries a mandatory mitigation plan before Tier 1 or Tier 2 deployment.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ABOUT TAB ===== -->
+<div id="tab-about" class="screen">
+  <div class="main">
+    <div class="card">
+      <div class="card-title">About HNAF</div>
+      <p style="font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:1rem;">The <strong style="color:var(--text);">Human Nexus Audit Framework (HNAF)</strong> is a governance intelligence platform developed for Zimbabwe's public sector AI deployment context. It evaluates automated decision-making systems against five accountability dimensions, generating deployment readiness reports aligned with Zimbabwe's National AI Strategy (2026–2030), the Cyber and Data Protection Act [Chapter 12:07], and constitutional protections under Sections 51 and 68.</p>
+      <p style="font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:1rem;">HNAF implements the <strong style="color:var(--text);">Right to a Human Nexus</strong>: the principle that no decision affecting a citizen's legal identity, liberty, or access to essential services may be made solely by an automated system without a meaningful human review mechanism with authority to override the data.</p>
+      <div class="principle" style="margin-top:1rem;">
+        <em>Legal Foundations:</em> Constitution of Zimbabwe s.51 (dignity) · s.68 (administrative justice) · Cyber and Data Protection Act [Chapter 12:07] · Zimbabwe National AI Strategy 2026–2030
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Audit Dimensions</div>
+      <div id="about-dims"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div style="margin-bottom:.4rem;color:var(--gold);letter-spacing:.12em;">HNAF · HUMAN NEXUS AUDIT FRAMEWORK · v3.0</div>
+  <div>AI for Impact Challenge 2026 (AI4I) · Track 4 — Deployment · POTRAZ · Project #53 of 60 Shortlisted</div>
+  <div style="margin-top:.3rem;">Team: Munotidaishe Mantiziba · Stanford Chimbunde · Ostern Fernando · Mutoko, Mashonaland East, Zimbabwe</div>
+  <div style="margin-top:.3rem;">Pilot context: Better Schools Programme Zimbabwe (BSPZ), Mutoko District Office · Letter acknowledging engagement and willingness to scope a pilot, signed &amp; stamped 23 July 2026 — not a formal partnership agreement</div>
+  <div style="margin-top:.3rem;">Legal foundation: Constitution s.51 (dignity) · s.68 (administrative justice) · Cyber &amp; Data Protection Act [Chapter 12:07] s.25 · Zimbabwe National AI Strategy 2026–2030</div>
+  <div style="margin-top:.3rem;">Legal foundation status: s.25(1) CDPA text verified against the published Act; ss.51 and 68 cross-checked against the official gazette; final law-qualified sign-off in progress.</div>
+  <div style="margin-top:.5rem;color:var(--border);">This tool's scoring logic is deterministic and rule-based. HNAF does not use opaque AI scoring — a governance instrument that cannot explain its own scores cannot enforce explainability on others.</div>
+</footer>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+const DIMS = [
+  { id:'override', title:'Human Override Capacity', pts:25,
+    desc:'Whether a human with authority can meaningfully overturn the AI decision',
+    qs:[
+      { t:'Can a human official formally overturn any decision made by this system?',
+        note:'Rubber-stamp approval does not qualify as meaningful override.',
+        s:[0,5,8,10], o:['No human can override — the system is final','Human can flag concerns but cannot override','Human can override in some categories of decision','Human can override any decision with full authority'] },
+      { t:'Is the human override authority formally documented in policy or operating procedure?',
+        note:'',
+        s:[0,3,6,8], o:['No documentation exists','Informal practice only — undocumented','Partially documented, not consistently enforced','Fully documented, signed, and audited'] },
+      { t:'Is the human reviewer independent from the team that built or operates the system?',
+        note:'Independence prevents automation bias becoming institutional capture.',
+        s:[0,2,4,7], o:['Same team operates and reviews','Different person, same team','Different department, same institution','Fully independent reviewer or external auditor'] }
+    ]
+  },
+  { id:'explain', title:'Explainability & Transparency', pts:20,
+    desc:'Whether affected citizens can understand and contest why a decision was made',
+    qs:[
+      { t:'Does the system provide a plain-language explanation to an affected citizen of why a specific decision was made about them?',
+        note:'Technical output or model logs do not count as citizen-facing explanation.',
+        s:[0,4,7,10], o:['No explanation is provided','Technical output only — not accessible to citizens','Explanation available on formal request','Explanation automatically provided to citizen at point of decision'] },
+      { t:'Are the specific factors used in the individual decision disclosed to the affected citizen?',
+        note:'General model information is insufficient. Case-specific factors must be disclosed.',
+        s:[0,3,6,10], o:['Decision factors not disclosed','Only general model factors disclosed','Case-specific factors disclosed on appeal','Case-specific factors disclosed by default with every decision'] }
+    ]
+  },
+  { id:'equity', title:'Demographic Equity Testing', pts:20,
+    desc:'Whether the system has been tested for performance disparities across Zimbabwe\'s diverse population',
+    qs:[
+      { t:'Has the system been formally tested for performance differences across gender, geography (urban/rural), age, disability status, and socioeconomic group?',
+        note:'Zimbabwe-specific: rural Mashonaland and Matabeleland populations must be included in testing.',
+        s:[0,3,7,10], o:['No equity testing conducted','Tested for some groups but not others','Tested across most groups with minor gaps','Comprehensive equity testing across all relevant Zimbabwe population groups'] },
+      { t:'Does the system accommodate users with worn biometrics, low digital literacy, or limited connectivity?',
+        note:'Worn fingerprints disproportionately affect elderly citizens and manual labourers in rural Zimbabwe.',
+        s:[0,3,6,10], o:['No accommodation — these users are excluded','Known issue, no solution implemented','Partial accommodation with alternative pathways','Full accommodation with documented alternative registration/appeal pathways'] }
+    ]
+  },
+  { id:'appeal', title:'Appeal & Correction Mechanisms', pts:20,
+    desc:'Whether citizens can challenge incorrect automated decisions and receive timely correction',
+    qs:[
+      { t:'Is there a formal, accessible process for citizens to challenge a decision made by this system?',
+        note:'Accessibility requires rural reach — a Harare-only complaints office does not meet this standard.',
+        s:[0,5,8,10], o:['No appeal process exists','Informal complaints only — no defined pathway','Formal process exists but poorly publicised or not rural-accessible','Clear, accessible appeal process with defined timelines and rural reach'] },
+      { t:'What is the maximum guaranteed correction timeline after a successful appeal?',
+        note:'',
+        s:[0,3,6,10], o:['No timeline defined — corrections made at institutional convenience','More than 90 days','30 to 90 days','Under 30 days with guaranteed, documented implementation'] }
+    ]
+  },
+  { id:'audit', title:'Audit Trail & Accountability', pts:15,
+    desc:'Whether decisions are logged and legal accountability for harm is clearly defined',
+    qs:[
+      { t:'Is every automated decision logged with a timestamp, the inputs used, and the factors that produced the output?',
+        note:'Logs must be stored in a format that allows independent reconstruction of any disputed decision.',
+        s:[0,3,6,10], o:['No logging — decisions leave no record','Partial logging only','Full logging but not independently accessible','Comprehensive, structured, independently auditable logs maintained'] },
+      { t:'Is there a clearly named individual or office that bears legal accountability when this system causes harm to a citizen?',
+        note:'Institutional accountability without a named officer is insufficient under administrative justice principles.',
+        s:[0,0,4,5], o:['No accountability defined','Vague institutional responsibility — no named officer','Named office responsible but no enforcement mechanism','Named accountable officer with documented legal enforcement capacity'] }
+    ]
+  }
+];
+
+const TIER_INFO = {
+  '1':{ cls:'t1', label:'TIER 1 — HIGHEST RISK', detail:'Full HNAF audit required. Minimum score 80/100 to deploy. Covers decisions on identity, liberty, healthcare, justice.' },
+  '2':{ cls:'t2', label:'TIER 2 — HIGH RISK', detail:'Full HNAF audit required. Minimum score 65/100. Covers financial services, employment, education access.' },
+  '3':{ cls:'t3', label:'TIER 3 — MEDIUM RISK', detail:'Simplified audit. Minimum score 50/100. Covers general service delivery optimisation.' }
+};
+
+const THRESHOLDS = { '1':80, '2':65, '3':50 };
+
+let currentDim = 0, answers = {}, meta = {}, auditLog = [], startTime, auditHistory = [];
+
+// ── TABS ─────────────────────────────────────────────────────────────────────
+function showTab(t) {
+  document.querySelectorAll('.screen[id^="tab-"]').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(n => n.classList.remove('active'));
+  document.getElementById('tab-' + t).classList.add('active');
+  event.target.classList.add('active');
+  if (t === 'history') renderHistory();
+  if (t === 'about') renderAbout();
+}
+
+// ── DEMO MODE ─────────────────────────────────────────────────────────────────
+function loadDemo() {
+  // Pre-fill intake with BSPZ Mutoko scenario
+  document.getElementById('i-name').value = 'BSPZ Mutoko AI Resource Allocation Prioritisation Tool';
+  document.getElementById('i-inst').value = 'Better Schools Programme Zimbabwe — Mutoko District Office';
+  document.getElementById('i-sector').value = 'Education';
+  document.getElementById('i-storage').value = 'local';
+  document.getElementById('i-desc').value = 'An AI-assisted system that ranks and sequences resource allocation requests from participating schools — covering office expenses, vehicle operations, and staff allowances — against available pooled district funds. Decisions affect institutional access to Ministry of Primary and Secondary Education funding.';
+  document.getElementById('i-auditor').value = 'Munotidaishe Mantiziba — HNAF Team';
+  document.getElementById('i-tier').value = '2';
+  // Check English and Shona
+  document.querySelectorAll('#lang-checks input').forEach(cb => {
+    if (cb.value === 'en' || cb.value === 'sn') cb.checked = true;
+  });
+  updateSov(); showTier();
+  // Show demo banner
+  const banner = document.createElement('div');
+  banner.className = 'demo-banner';
+  banner.innerHTML = '<div><span class="demo-tag">DEMO</span> &nbsp;<strong>BSPZ Mutoko scenario pre-loaded.</strong> This is the illustrative pilot scenario from HNAF\'s AI4I submission — a Tier 2 resource-allocation audit for a real district education office in Mashonaland East.</div><button class="btn btn-outline" style="font-size:9px;padding:.3rem .6rem;" onclick="this.parentElement.remove()">✕</button>';
+  const card = document.querySelector('#s-landing .card');
+  card.parentNode.insertBefore(banner, card);
+  window.scrollTo(0, document.querySelector('.main').offsetTop);
+}
+
+// ── BIAS METRICS CALCULATOR ─────────────────────────────────────────────────
+function calcDIR() {
+  const aApp = parseFloat(document.getElementById('dir-a-app').value);
+  const aTot = parseFloat(document.getElementById('dir-a-tot').value);
+  const bApp = parseFloat(document.getElementById('dir-b-app').value);
+  const bTot = parseFloat(document.getElementById('dir-b-tot').value);
+  const dirBox = document.getElementById('dir-result');
+  const spdBox = document.getElementById('spd-result');
+  if (!aApp || !aTot || !bApp || !bTot) {
+    dirBox.querySelector('.ai-text').innerHTML = 'Enter values above to compute DIR.';
+    return;
+  }
+  const rateA = aApp / aTot;
+  const rateB = bApp / bTot;
+  const dir = (rateB / rateA);
+  const pass = dir >= 0.8;
+  dirBox.style.borderLeftColor = pass ? 'var(--green)' : 'var(--red)';
+  dirBox.querySelector('.ai-text').innerHTML =
+    `Reference selection rate: <strong>${(rateA*100).toFixed(1)}%</strong> · Comparison selection rate: <strong>${(rateB*100).toFixed(1)}%</strong><br>
+     <strong style="font-size:16px;color:${pass?'var(--green)':'var(--red)'}">DIR = ${dir.toFixed(3)}</strong> — ` +
+     (pass ? `<span class="risk-tag low">PASS — meets four-fifths rule (≥0.80)</span>` : `<span class="risk-tag high">FAIL — below 0.80 threshold, disparate impact indicated</span>`);
+  calcSPD(rateA, rateB);
+}
+function calcSPD(rateA, rateB) {
+  const spd = rateA - rateB;
+  const flag = Math.abs(spd) > 0.10;
+  const spdBox = document.getElementById('spd-result');
+  spdBox.style.borderLeftColor = flag ? 'var(--red)' : 'var(--green)';
+  spdBox.querySelector('.ai-text').innerHTML =
+    `<strong style="font-size:16px;color:${flag?'var(--red)':'var(--green)'}">SPD = ${spd.toFixed(3)}</strong> — ` +
+    (flag ? `<span class="risk-tag high">FLAG — exceeds ±0.10 material equity threshold</span>` : `<span class="risk-tag low">WITHIN TOLERANCE — ±0.10 threshold</span>`);
+}
+function calcLLP() {
+  const en = parseFloat(document.getElementById('llp-en').value);
+  const sn = parseFloat(document.getElementById('llp-sn').value);
+  const nd = parseFloat(document.getElementById('llp-nd').value);
+  const box = document.getElementById('llp-result');
+  if (!en || (!sn && !nd)) { box.querySelector('.ai-text').innerHTML = 'Enter values above to compute language parity gaps.'; return; }
+  let rows = [];
+  let anyFlag = false;
+  if (sn) { const gap = en - sn; const flag = gap > 10; if (flag) anyFlag = true;
+    rows.push(`Shona gap: <strong style="color:${flag?'var(--red)':'var(--green)'}">${gap.toFixed(1)} pts</strong> ${flag?'<span class="risk-tag high">FLAG</span>':'<span class="risk-tag low">OK</span>'}`); }
+  if (nd) { const gap = en - nd; const flag = gap > 10; if (flag) anyFlag = true;
+    rows.push(`Ndebele gap: <strong style="color:${flag?'var(--red)':'var(--green)'}">${gap.toFixed(1)} pts</strong> ${flag?'<span class="risk-tag high">FLAG</span>':'<span class="risk-tag low">OK</span>'}`); }
+  box.style.borderLeftColor = anyFlag ? 'var(--red)' : 'var(--green)';
+  box.querySelector('.ai-text').innerHTML = rows.join('<br>');
+}
+
+// ── INTAKE ────────────────────────────────────────────────────────────────────
+function showTier() {
+  const v = document.getElementById('i-tier').value;
+  const d = document.getElementById('tier-disp');
+  if (v && TIER_INFO[v]) {
+    const i = TIER_INFO[v];
+    d.innerHTML = `<div class="tier-badge ${i.cls}">● ${i.label} — ${i.detail}</div>`;
+    generateIntakeAnalysis(v);
+  } else { d.innerHTML = ''; }
+}
+
+function updateSov() {
+  const v = document.getElementById('i-storage').value;
+  const d = document.getElementById('sov-display');
+  const map = {
+    local: ['sov-local','● DATA SOVEREIGN — Zimbabwe-hosted infrastructure aligns with computational sovereignty principles'],
+    regional: ['sov-warn','● REGIONAL HOSTING — Acceptable if under African data governance frameworks'],
+    foreign: ['sov-foreign','● SOVEREIGNTY RISK — Foreign cloud hosting may conflict with Zimbabwe data localisation policy'],
+    unknown: ['sov-foreign','● UNDOCUMENTED — Unverified storage location is a compliance gap']
+  };
+  if (v && map[v]) {
+    const cls = v === 'regional' ? 'sov-badge' : 'sov-badge';
+    const col = v === 'local' ? 'sov-local' : v === 'foreign' || v === 'unknown' ? 'sov-foreign' : 'sov-local';
+    d.innerHTML = `<div class="sov-badge ${col}">${map[v][1]}</div>`;
+  } else { d.innerHTML = ''; }
+}
+
+function generateIntakeAnalysis(tier) {
+  const sector = document.getElementById('i-sector').value;
+  const storage = document.getElementById('i-storage').value;
+  const langs = Array.from(document.querySelectorAll('#lang-checks input:checked')).map(x => x.value);
+
+  const risks = [];
+  if (tier === '1') risks.push({ cls:'high', text:'High constitutional risk — Tier 1 decisions require maximum human nexus compliance' });
+  if (!langs.includes('sn') && !langs.includes('nd')) risks.push({ cls:'high', text:'Indigenous language gap — Shona and/or Ndebele support absent, creating equity risk for majority Zimbabwean population' });
+  if (storage === 'foreign') risks.push({ cls:'med', text:'Computational sovereignty concern — foreign cloud hosting may conflict with Zimbabwe\'s digital sovereignty principles' });
+  if (storage === 'unknown') risks.push({ cls:'high', text:'Undocumented data storage — critical gap for Cyber and Data Protection Act [Chapter 12:07] compliance' });
+  if (sector === 'Identity & Civil Registration') risks.push({ cls:'high', text:'Identity sector carries highest dignitary risk — worn biometrics and rural access gaps are documented concerns' });
+  if (sector === 'Financial Services & Fintech') risks.push({ cls:'med', text:'Automated credit/fraud systems in Zimbabwe require explainability standards under data protection principles' });
+  if (risks.length === 0) risks.push({ cls:'low', text:'No immediate pre-audit flags detected. Proceed to full audit.' });
+
+  const html = `<div class="ai-panel">
+    <div class="ai-panel-title"><div class="ai-dot"></div> Pre-Audit AI Risk Intelligence</div>
+    <div class="ai-text" style="margin-bottom:.8rem;">Based on the system profile entered, HNAF has identified the following risk indicators before the full audit begins:</div>
+    <div>${risks.map(r => `<div class="risk-tag ${r.cls === 'high' ? 'high' : r.cls === 'med' ? 'med' : 'low'}">${r.cls.toUpperCase()}</div> <span style="font-size:13px;color:var(--muted)">${r.text}</span><br style="margin-bottom:.4rem">`).join('')}</div>
+  </div>`;
+
+  document.getElementById('ai-intake-panel').style.display = 'block';
+  document.getElementById('ai-intake-content').innerHTML = html;
+}
+
+function startAudit() {
+  const name = document.getElementById('i-name').value.trim();
+  const inst = document.getElementById('i-inst').value.trim();
+  const sector = document.getElementById('i-sector').value;
+  const tier = document.getElementById('i-tier').value;
+  const auditor = document.getElementById('i-auditor').value.trim();
+  const storage = document.getElementById('i-storage').value;
+  const langs = Array.from(document.querySelectorAll('#lang-checks input:checked')).map(x => x.value);
+
+  if (!name || !inst || !sector || !tier || !auditor) {
+    alert('Please complete all required fields before beginning the audit.'); return;
+  }
+
+  meta = { name, inst, sector, tier, auditor, storage, langs, date: new Date().toISOString() };
+  startTime = new Date();
+  answers = {}; auditLog = []; currentDim = 0;
+
+  auditLog.push({ ts: ts(), msg: `Audit initiated: ${name} (${inst})`, cls: '' });
+  auditLog.push({ ts: ts(), msg: `Tier ${tier} classification — threshold ${THRESHOLDS[tier]}/100`, cls: '' });
+  auditLog.push({ ts: ts(), msg: `Auditor: ${auditor}`, cls: '' });
+  auditLog.push({ ts: ts(), msg: `Data sovereignty: ${storage || 'not specified'}`, cls: storage === 'foreign' ? 'warn' : '' });
+  auditLog.push({ ts: ts(), msg: `Languages: ${langs.join(', ') || 'none specified'}`, cls: langs.length < 2 ? 'warn' : '' });
+
+  switchScreen('s-landing', 's-audit');
+  renderDim();
+}
+
+// ── AUDIT ─────────────────────────────────────────────────────────────────────
+function renderDim() {
+  const dim = DIMS[currentDim];
+  const pct = Math.round(((currentDim + 1) / DIMS.length) * 100);
+  document.getElementById('prog-text').textContent = `Dimension ${currentDim + 1} of ${DIMS.length}: ${dim.title}`;
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('prog-fill').style.width = pct + '%';
+
+  const saved = answers[dim.id] || {};
+  const maxPts = dim.qs.reduce((a,q) => a + Math.max(...q.s), 0);
+  let html = `<div class="dim-card">
+    <div class="dim-head">
+      <div><div class="dim-name">${dim.title}</div><div class="dim-desc">${dim.desc}</div></div>
+      <div class="dim-pts">${dim.pts} pts<span>WEIGHTED MAX</span></div>
+    </div>
+    <div class="dim-questions">`;
+
+  dim.qs.forEach((q, qi) => {
+    const maxQ = Math.max(...q.s);
+    html += `<div class="question">
+      <div class="q-num">Question ${qi + 1} of ${dim.qs.length} &nbsp;·&nbsp; Up to ${maxQ} pts</div>
+      <div class="q-text">${q.t}</div>`;
+    if (q.note) html += `<div class="q-note">⚠ ${q.note}</div>`;
+    html += `<div class="options">`;
+    q.o.forEach((opt, oi) => {
+      const sel = saved[qi] === oi;
+      const pts = q.s[oi];
+      const ptsColor = pts === 0 ? 'var(--red)' : pts === maxQ ? 'var(--green)' : 'var(--amber)';
+      html += `<label class="opt ${sel ? 'selected' : ''}" onclick="pick(${qi},${oi},this)">
+        <input type="radio" name="q${qi}" value="${oi}" ${sel ? 'checked' : ''}>
+        <span style="flex:1">${opt}</span>
+        <span class="opt-pts" style="color:${ptsColor}">${pts} pts</span>
+      </label>`;
+    });
+    html += `</div></div>`;
+  });
+
+  html += `</div></div>`;
+  document.getElementById('dim-container').innerHTML = html;
+  document.getElementById('btn-back').style.display = currentDim === 0 ? 'none' : 'inline-flex';
+  document.getElementById('btn-next').textContent = currentDim === DIMS.length - 1 ? 'Generate Report →' : 'Next →';
+  window.scrollTo(0, 0);
+}
+
+function pick(qi, oi, el) {
+  const dim = DIMS[currentDim];
+  if (!answers[dim.id]) answers[dim.id] = {};
+  answers[dim.id][qi] = oi;
+  document.querySelectorAll(`[name="q${qi}"]`).forEach(r => { r.checked = false; r.closest('.opt').classList.remove('selected'); });
+  el.querySelector('input').checked = true;
+  el.classList.add('selected');
+}
+
+function nextDim() {
+  const dim = DIMS[currentDim];
+  const saved = answers[dim.id] || {};
+  if (Object.keys(saved).length < dim.qs.length) { alert('Please answer all questions before continuing.'); return; }
+  auditLog.push({ ts: ts(), msg: `Dimension ${currentDim + 1} completed: ${dim.title}`, cls: '' });
+  if (currentDim < DIMS.length - 1) { currentDim++; renderDim(); }
+  else showResults();
+}
+
+function prevDim() { if (currentDim > 0) { currentDim--; renderDim(); } }
+
+// ── SCORING ───────────────────────────────────────────────────────────────────
+function calcScores() {
+  let total = 0;
+  const ds = {};
+  DIMS.forEach(dim => {
+    const saved = answers[dim.id] || {};
+    let raw = 0, max = 0;
+    dim.qs.forEach((q, qi) => { const c = saved[qi] ?? 0; raw += q.s[c]; max += Math.max(...q.s); });
+    const pct = max > 0 ? raw / max : 0;
+    const weighted = Math.round(pct * dim.pts);
+    ds[dim.id] = { raw, max, pct, weighted };
+    total += weighted;
+  });
+  return { total: Math.round(total), ds };
+}
+
+function getCol(pct) { return pct >= 0.75 ? 'var(--green)' : pct >= 0.5 ? 'var(--amber)' : 'var(--red)'; }
+
+// ── RESULTS ───────────────────────────────────────────────────────────────────
+function showResults() {
+  const { total, ds } = calcScores();
+  const tier = meta.tier;
+  const thr = THRESHOLDS[tier];
+  const passed = total >= thr;
+  const endTime = new Date();
+
+  auditLog.push({ ts: ts(), msg: `Final score: ${total}/100 (threshold: ${thr}/100)`, cls: passed ? 'ok' : 'err' });
+  auditLog.push({ ts: ts(), msg: passed ? 'VERDICT: COMPLIANT — Deployment permitted' : total >= thr - 15 ? 'VERDICT: CONDITIONAL — Remediation required' : 'VERDICT: NON-COMPLIANT — Deployment halted', cls: passed ? 'ok' : 'err' });
+  auditLog.push({ ts: ts(), msg: 'Audit trail sealed. Record appended to HNAF log.', cls: '' });
+
+  // Save to history
+  const record = { ...meta, total, ds, auditLog: [...auditLog], tier, thr, passed, id: Date.now() };
+  auditHistory.unshift(record);
+  document.getElementById('stat-audits').textContent = auditHistory.length;
+
+  switchScreen('s-audit', 's-results');
+
+  // Score hero
+  const scoreEl = document.getElementById('r-score');
+  scoreEl.textContent = total;
+  scoreEl.style.color = getCol(total / 100);
+
+  const vEl = document.getElementById('r-verdict');
+  if (total >= thr) { vEl.textContent = 'COMPLIANT — Deployment Permitted'; vEl.className = 'verdict v-green'; }
+  else if (total >= thr - 15) { vEl.textContent = 'CONDITIONAL — Remediation Required Before Deployment'; vEl.className = 'verdict v-amber'; }
+  else { vEl.textContent = 'NON-COMPLIANT — Deployment Halted'; vEl.className = 'verdict v-red'; }
+
+  document.getElementById('r-meta').textContent = `${meta.name} · ${meta.inst} · ${meta.sector} · Tier ${tier} · Auditor: ${meta.auditor} · ${new Date().toLocaleDateString('en-ZW', { day:'numeric', month:'long', year:'numeric' })}`;
+
+  // Compliance flags
+  const flags = buildFlags(ds, total, thr);
+  document.getElementById('compliance-flags').innerHTML = flags.map(f =>
+    `<div class="flag-row"><div class="flag-icon ${f.ok ? 'flag-pass' : f.warn ? 'flag-warn' : 'flag-fail'}">${f.ok ? 'PASS' : f.warn ? 'WARN' : 'FAIL'}</div><div>${f.text}</div></div>`
+  ).join('');
+
+  // Dimension scores
+  let dimHTML = '<div style="margin-bottom:1.5rem;">';
+  DIMS.forEach(dim => {
+    const d = ds[dim.id];
+    dimHTML += `<div class="dim-score">
+      <div class="ds-top">
+        <div>
+          <div class="ds-name">${dim.title}</div>
+          <div class="ds-sub">${dim.desc}</div>
+        </div>
+        <div class="ds-val" style="color:${getCol(d.pct)}">${d.weighted}<span>/${dim.pts}</span></div>
+      </div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:${d.pct*100}%;background:${getCol(d.pct)}"></div></div>
+    </div>`;
+  });
+  dimHTML += '</div>';
+  document.getElementById('r-dim-scores').innerHTML = dimHTML;
+
+  // AI Recommendations
+  document.getElementById('r-recommendations').innerHTML = buildRecs(ds, total, thr).map(r =>
+    `<div class="rec"><div class="rec-label">AI Recommendation</div>${r}</div>`
+  ).join('');
+
+  // Findings
+  document.getElementById('r-findings').innerHTML = buildFindings(ds, total, thr).map(f =>
+    `<div class="finding ${f.cls}"><div class="f-label">${f.label}</div>${f.text}</div>`
+  ).join('');
+
+  // Log
+  document.getElementById('r-log').innerHTML = auditLog.map(e =>
+    `<div class="log-entry"><span class="log-ts">[${e.ts}]</span><span class="${e.cls ? 'log-' + e.cls : ''}">${e.msg}</span></div>`
+  ).join('');
+
+  window.scrollTo(0, 0);
+}
+
+function buildFlags(ds, total, thr) {
+  const langs = meta.langs || [];
+  const storage = meta.storage;
+  return [
+    { ok: total >= thr, warn: total >= thr - 15 && total < thr, text: `Overall compliance: ${total}/100 (threshold: ${thr}/100)` },
+    { ok: ds.override.pct >= 0.75, warn: ds.override.pct >= 0.5, text: `Human override mechanisms: ${Math.round(ds.override.pct * 100)}% compliant` },
+    { ok: ds.appeal.pct >= 0.75, warn: ds.appeal.pct >= 0.5, text: `Citizen appeal pathways: ${Math.round(ds.appeal.pct * 100)}% accessible` },
+    { ok: ds.equity.pct >= 0.75, warn: ds.equity.pct >= 0.5, text: `Demographic equity testing: ${Math.round(ds.equity.pct * 100)}% complete` },
+    { ok: ds.audit.pct >= 0.75, warn: ds.audit.pct >= 0.5, text: `Audit trail & accountability: ${Math.round(ds.audit.pct * 100)}% documented` },
+    { ok: storage === 'local', warn: storage === 'regional', text: `Data sovereignty: ${storage === 'local' ? 'Zimbabwe-hosted ✓' : storage === 'regional' ? 'Regional hosting — verify governance framework' : storage === 'foreign' ? 'Foreign cloud — sovereignty risk' : 'Not documented — compliance gap'}` },
+    { ok: langs.includes('sn') || langs.includes('nd'), warn: false, text: `Indigenous language support: ${langs.length > 0 ? langs.join(', ') : 'none specified'}` },
+    { ok: ds.explain.pct >= 0.75, warn: ds.explain.pct >= 0.5, text: `Citizen explainability standard: ${Math.round(ds.explain.pct * 100)}% met` }
+  ];
+}
+
+function buildRecs(ds, total, thr) {
+  const recs = [];
+  if (ds.override.pct < 0.75) recs.push(`Formalise human override authority through a documented Standard Operating Procedure naming the override-empowered officer by role title and institution. Reference Zimbabwe's administrative justice principles (Constitution s.68).`);
+  if (ds.equity.pct < 0.75) recs.push(`Commission a demographic equity audit covering rural populations, elderly citizens with worn biometrics, and users across Zimbabwe's 16 officially recognised languages. Document results and remediation plan before Tier ${meta.tier} deployment.`);
+  if (ds.appeal.pct < 0.75) recs.push(`Establish a rural-accessible appeal mechanism with defined correction timelines under 30 days. Consider partnering with community health workers or ward councillors as local appeal points for citizens without digital access.`);
+  if (ds.audit.pct < 0.75) recs.push(`Implement structured decision logging in JSON format, capturing timestamp, input variables, decision output, and responsible officer. Logs must be independently auditable by POTRAZ or AISIO.`);
+  if (meta.storage === 'foreign') recs.push(`Develop a data localisation migration plan consistent with Zimbabwe's computational sovereignty policy. Engage POTRAZ on approved cloud infrastructure options for public sector AI systems.`);
+  if (!meta.langs.includes('sn') && !meta.langs.includes('nd')) recs.push(`Add Shona and Ndebele language support to citizen-facing interfaces. 87% of Zimbabwe's population speaks Shona or Ndebele as a primary language — English-only systems structurally exclude the majority.`);
+  if (recs.length === 0) recs.push(`This system meets HNAF compliance standards. Schedule a re-audit in 12 months or after any significant model update. Continue monitoring equity metrics as the system scales to new regions.`);
+  return recs;
+}
+
+function buildFindings(ds, total, thr) {
+  const f = [];
+  if (ds.override.pct < 0.5) f.push({ cls:'f-critical', label:'Critical — Human Override', text:'This system lacks adequate human override capacity. Citizens have no meaningful avenue for human review of automated decisions. This constitutes a potential violation of Zimbabwe\'s constitutional guarantee of administrative justice (s.68) and the Right to a Human Nexus.' });
+  else if (ds.override.pct < 0.75) f.push({ cls:'f-warning', label:'Warning — Human Override', text:'Override mechanisms exist but are incomplete. Documentation or independence of reviewers requires strengthening.' });
+  else f.push({ cls:'f-pass', label:'Pass — Human Override', text:'Human override capacity meets HNAF minimum standards.' });
+
+  if (ds.equity.pct < 0.5) f.push({ cls:'f-critical', label:'Critical — Demographic Equity', text:'This system has not been adequately tested across Zimbabwe\'s diverse population. Rural communities, elderly citizens with worn biometrics, and informal sector workers face structural exclusion risk.' });
+  else if (ds.equity.pct < 0.75) f.push({ cls:'f-warning', label:'Warning — Demographic Equity', text:'Equity testing is incomplete. Gaps in coverage must be addressed before full deployment.' });
+  else f.push({ cls:'f-pass', label:'Pass — Demographic Equity', text:'Equity testing meets HNAF standards for Zimbabwe\'s population diversity.' });
+
+  if (ds.appeal.pct < 0.5) f.push({ cls:'f-critical', label:'Critical — Appeal Mechanisms', text:'No adequate appeal process exists. This is inconsistent with Zimbabwe\'s constitutional right to administrative justice. Citizens harmed by incorrect decisions have no accessible correction pathway.' });
+  else if (ds.appeal.pct < 0.75) f.push({ cls:'f-warning', label:'Warning — Appeal Mechanisms', text:'Appeal mechanisms exist but rural accessibility or correction timelines are insufficient.' });
+  else f.push({ cls:'f-pass', label:'Pass — Appeal Mechanisms', text:'Appeal mechanisms meet HNAF minimum standards.' });
+
+  if (ds.explain.pct < 0.5) f.push({ cls:'f-critical', label:'Critical — Explainability', text:'Citizens cannot understand why automated decisions are made about them. This eliminates the possibility of meaningful appeal and denies epistemic visibility — the right to see and contest the evidence used against them.' });
+  else if (ds.explain.pct < 0.75) f.push({ cls:'f-warning', label:'Warning — Explainability', text:'Partial explainability exists. Citizen-facing explanations must be made proactive rather than request-dependent.' });
+  else f.push({ cls:'f-pass', label:'Pass — Explainability', text:'Explainability standards meet HNAF minimum requirements.' });
+
+  if (total < thr) f.push({ cls:'f-critical', label:`Below Tier ${meta.tier} Threshold`, text:`Score ${total}/100 is below the ${thr}/100 minimum required for Tier ${meta.tier} deployment. Deployment must be halted until remediation measures are implemented and a re-audit conducted.` });
+  return f;
+}
+
+// ── EXPORT ────────────────────────────────────────────────────────────────────
+function exportJSON() {
+  const { total, ds } = calcScores();
+  const payload = {
+    hnaf_version: '3.0',
+    audit_date: meta.date,
+    system: { name: meta.name, institution: meta.inst, sector: meta.sector },
+    tier: meta.tier,
+    threshold: THRESHOLDS[meta.tier],
+    score: total,
+    passed: total >= THRESHOLDS[meta.tier],
+    auditor: meta.auditor,
+    sovereignty: meta.storage,
+    languages: meta.langs,
+    dimension_scores: Object.fromEntries(DIMS.map(d => [d.id, { score: ds[d.id].weighted, max: d.pts, pct: Math.round(ds[d.id].pct * 100) }])),
+    audit_log: auditLog,
+    export_timestamp: new Date().toISOString(),
+    framework: 'Human Nexus Audit Framework — Zimbabwe Responsible AI Governance',
+    team: 'Munotidaishe Mantiziba · Stanford Chimbunde · Ostern Fernando',
+    challenge: 'AI for Impact Challenge 2026 (AI4I) — POTRAZ — Track 4 Deployment — Project #53',
+    pilot_context: 'Better Schools Programme Zimbabwe (BSPZ), Mutoko District Office — Letter of Engagement signed and stamped 23 July 2026',
+    legal_foundation: ['Constitution of Zimbabwe s.51 (dignity)', 'Constitution of Zimbabwe s.68 (administrative justice)', 'Cyber and Data Protection Act [Chapter 12:07] s.25 (automated decisions)', 'Zimbabwe National AI Strategy 2026–2030']
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `HNAF_${meta.name.replace(/\s+/g,'_')}_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+}
+
+// ── HISTORY ───────────────────────────────────────────────────────────────────
+function renderHistory() {
+  if (auditHistory.length === 0) {
+    document.getElementById('history-content').innerHTML = '<div style="color:var(--muted);font-size:13px;">No audits completed yet.</div>';
+    return;
+  }
+  let html = `<table class="hist-table"><thead><tr>
+    <th>System</th><th>Institution</th><th>Sector</th><th>Tier</th><th>Score</th><th>Verdict</th><th>Date</th>
+  </tr></thead><tbody>`;
+  auditHistory.forEach(r => {
+    const col = r.passed ? 'var(--green)' : r.total >= r.thr - 15 ? 'var(--amber)' : 'var(--red)';
+    const label = r.passed ? 'COMPLIANT' : r.total >= r.thr - 15 ? 'CONDITIONAL' : 'NON-COMPLIANT';
+    html += `<tr>
+      <td>${r.name}</td><td>${r.inst}</td><td>${r.sector}</td><td>T${r.tier}</td>
+      <td style="font-family:var(--mono);color:${col}">${r.total}/100</td>
+      <td style="font-family:var(--mono);font-size:10px;color:${col}">${label}</td>
+      <td style="font-size:12px;color:var(--muted)">${new Date(r.date).toLocaleDateString('en-ZW')}</td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  document.getElementById('history-content').innerHTML = html;
+}
+
+function renderAbout() {
+  document.getElementById('about-dims').innerHTML = DIMS.map((d,i) =>
+    `<div style="padding:.9rem 0;border-bottom:1px solid var(--border);${i===DIMS.length-1?'border-bottom:none':''}">
+      <div style="font-weight:500;margin-bottom:.2rem;">${d.title} <span style="font-family:var(--mono);font-size:11px;color:var(--gold)">${d.pts} pts</span></div>
+      <div style="font-size:13px;color:var(--muted)">${d.desc}</div>
+    </div>`
+  ).join('');
+}
+
+// ── UTILS ─────────────────────────────────────────────────────────────────────
+function switchScreen(from, to) {
+  document.getElementById(from).classList.remove('active');
+  document.getElementById(to).classList.add('active');
+}
+
+function newAudit() {
+  switchScreen('s-results','s-landing');
+  ['i-name','i-inst','i-auditor'].forEach(id => document.getElementById(id).value = '');
+  ['i-sector','i-tier','i-storage'].forEach(id => document.getElementById(id).value = '');
+  document.querySelectorAll('#lang-checks input').forEach(c => c.checked = false);
+  document.getElementById('tier-disp').innerHTML = '';
+  document.getElementById('sov-display').innerHTML = '';
+  document.getElementById('ai-intake-panel').style.display = 'none';
+  window.scrollTo(0,0);
+}
+
+function ts() { return new Date().toLocaleTimeString('en-ZW',{hour:'2-digit',minute:'2-digit',second:'2-digit'}); }
+</script>
+</body>
+</html>
